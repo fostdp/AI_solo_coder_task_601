@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'JetBrains Mono', system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+@layer components {
+  .slider-primary {
+    @apply appearance-none;
+  }
+  .slider-primary::-webkit-slider-thumb {
+    @apply appearance-none w-4 h-4 bg-primary-500 rounded-full cursor-pointer shadow-glow-blue transition-all;
+  }
+  .slider-primary::-webkit-slider-thumb:hover {
+    @apply bg-primary-400 scale-110;
+  }
+  
+  .slider-accent {
+    @apply appearance-none;
+  }
+  .slider-accent::-webkit-slider-thumb {
+    @apply appearance-none w-4 h-4 bg-accent-500 rounded-full cursor-pointer shadow-glow-orange transition-all;
+  }
+  .slider-accent::-webkit-slider-thumb:hover {
+    @apply bg-accent-400 scale-110;
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(22, 93, 255, 0.5); }
+  50% { box-shadow: 0 0 40px rgba(22, 93, 255, 0.8); }
+}
